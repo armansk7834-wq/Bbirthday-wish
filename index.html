@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday Wish</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4,#fbc2eb);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:auto;
+}
+
+/* Card */
+.container{
+    width:92%;
+    max-width:420px;
+    background:rgba(255,255,255,0.9);
+    border-radius:24px;
+    padding:28px;
+    box-shadow:0 15px 40px rgba(255,105,135,0.4);
+    animation:fadeIn 1.2s ease;
+}
+
+.hidden{
+    display:none;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:10px;
+}
+
+p{
+    font-size:14px;
+    color:#111;
+}
+
+/* Input */
+input{
+    width:100%;
+    padding:13px;
+    border:none;
+    border-radius:14px;
+    outline:none;
+    font-size:16px;
+    margin-top:14px;
+    background:#f3f3f3;
+}
+
+/* Button */
+button{
+    margin-top:22px;
+    padding:13px 30px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    color:#fff;
+    font-size:16px;
+    cursor:pointer;
+    box-shadow:0 8px 20px rgba(255,118,155,0.4);
+}
+
+button:active{
+    transform:scale(0.97);
+}
+
+/* Typing Area */
+.message{
+    text-align:left;
+    font-size:14px;
+    line-height:1.8;
+    color:#111;
+    min-height:280px;
+}
+
+.cursor{
+    display:inline-block;
+    width:2px;
+    height:16px;
+    background:#111;
+    margin-left:3px;
+    animation:blink 1s infinite;
+}
+
+/* Next Section */
+.teddy{
+    text-align:center;
+    animation:slideUp 1.2s ease;
+}
+
+.teddy img{
+    width:180px;
+    margin:20px 0;
+}
+
+.teddy h2{
+    color:#ff5c8a;
+}
+
+/* Animations */
+@keyframes fadeIn{
+    from{opacity:0; transform:scale(0.9);}
+    to{opacity:1; transform:scale(1);}
+}
+
+@keyframes slideUp{
+    from{opacity:0; transform:translateY(40px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes blink{
+    0%,50%,100%{opacity:1;}
+    25%,75%{opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- STEP 1 -->
+<div class="container" id="step1">
+    <h1>💖 One Small Thing 💖</h1>
+    <p>Enter the name she calls you with love</p>
+    <input type="text" id="nickname" placeholder="Your name">
+    <button onclick="startWish()">Continue ✨</button>
+</div>
+
+<!-- STEP 2 -->
+<div class="container hidden" id="step2">
+    <div class="message" id="typingArea"></div>
+    <button id="nextBtn" class="hidden" onclick="showTeddy()">Next 💖</button>
+</div>
+
+<!-- STEP 3 -->
+<div class="container hidden" id="step3">
+    <div class="teddy">
+        <img src="https://i.imgur.com/7yUvePI.png" alt="Teddy with heart pillow">
+        <h2>💝 Best Birthday Wishes 💝</h2>
+        <p>May your smile always stay this beautiful,<br>
+        and your life be filled with love, warmth & happiness.</p>
+    </div>
+</div>
+
+<script>
+const lines = [
+"You are not just my best friend, you are my comfort.",
+"You make everything feel lighter.",
+"Your smile fixes bad days.",
+"You understand me without words.",
+"You stay when things are hard.",
+"You care in the purest way.",
+"You bring warmth everywhere.",
+"Your presence feels safe.",
+"You deserve endless happiness.",
+"Today is all about celebrating YOU."
+];
+
+let lineIndex = 0;
+let charIndex = 0;
+let currentText = "";
+
+function startWish(){
+    const name = document.getElementById("nickname").value;
+    if(name === ""){ alert("Please enter your name 💕"); return; }
+
+    lines.unshift(name + ",");
+
+    document.getElementById("step1").classList.add("hidden");
+    document.getElementById("step2").classList.remove("hidden");
+
+    typeText();
+}
+
+function typeText(){
+    if(lineIndex < lines.length){
+        if(charIndex < lines[lineIndex].length){
+            currentText += lines[lineIndex].charAt(charIndex);
+            document.getElementById("typingArea").innerHTML =
+                currentText + '<span class="cursor"></span>';
+            charIndex++;
+            setTimeout(typeText, 35);
+        }else{
+            currentText += "<br><br>";
+            document.getElementById("typingArea").innerHTML = currentText;
+            charIndex = 0;
+            lineIndex++;
+            setTimeout(typeText, 400);
+        }
+    }else{
+        document.getElementById("nextBtn").classList.remove("hidden");
+    }
+}
+
+function showTeddy(){
+    document.getElementById("step2").classList.add("hidden");
+    document.getElementById("step3").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
